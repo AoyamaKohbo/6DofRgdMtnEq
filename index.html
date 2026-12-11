@@ -1,0 +1,287 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="ja">
+
+  <head>
+    <script type="text/x-mathjax-config">
+
+       MathJax.Hub.Config({TeX:{equationNumbers:{autoNumber:"AMS"}}});
+
+    </script>
+
+    <script type="text/javascript" async 
+
+        src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML">
+
+    </script>
+
+  </head>
+
+  <body>
+    <h3>剛体６自由度運動</h3>
+
+    <h3>§６自由度系の運動方程式の導出</h3>
+
+    \begin{align}
+      \mathbf{x}_G = \mathbf{x} + \theta \times \mathbf{x} = \mathbf{x} + \tilde\theta \mathbf{x} = \mathbf{R}\mathbf{x}
+      = \left[
+        \begin{array}{@{\,}ccc}
+          1&-\theta_Z&\theta_Y\\
+          \theta_Z&1&-\theta_X\\
+          -\theta_Y&\theta_X&1
+        \end{array}
+      \right]
+      \left[
+        \begin{array}{@{\,}c}
+          x\\
+          y\\
+          z
+        \end{array}
+      \right]\label{eq:COG}
+    \end{align}
+
+    \begin{align}
+     \mathbf{x}_G = 
+      \left[
+        \begin{array}{@{\,}c}
+          x_{G}\\
+          y_{G}\\
+          z_{G}
+        \end{array}
+      \right],~~
+    \mathbf{x} = 
+      \left[
+        \begin{array}{@{\,}c}
+          x\\
+          y\\
+          z
+        \end{array}
+      \right],~~
+     \theta = 
+      \left[
+        \begin{array}{@{\,}c}
+          \theta_X\\
+          \theta_Y\\
+          \theta_Z
+        \end{array}
+      \right],~~
+       \tilde\theta = \left[
+        \begin{array}{@{\,}ccc}
+          0&-\theta_Z&\theta_Y\\
+          \theta_Z&0&-\theta_X\\
+          -\theta_Y&\theta_X&0
+        \end{array}
+      \right],~~
+      \mathbf{R} = \mathbf{I} + \tilde{\mathbf{\theta}}.\label{eq:VecXG}
+    \end{align}
+
+   \begin{align}
+       \dot{\mathbf{x}}_G = \dot{\mathbf{R}}\mathbf{x} + \mathbf{R}\dot{\mathbf{x}}
+        = \tilde{\mathbf{\omega}}\mathbf{x} + (\mathbf{I} + \tilde{\mathbf{\theta}})\mathbf{v}
+        = \tilde{\mathbf{\omega}}\mathbf{x} + \tilde{\mathbf{\theta}}\mathbf{v} + \mathbf{v}
+        = \mathbf{\omega}\times\mathbf{x} + \mathbf{\theta}\times\mathbf{v} + \mathbf{v}
+        = -\mathbf{x}\times\mathbf{\omega} + \mathbf{\theta}\times\mathbf{v} + \mathbf{v}
+   \end{align}
+
+    \begin{align}
+     \mathbf{\omega} = \dot{\mathbf{\theta}} =
+      \left[
+        \begin{array}{@{\,}c}
+          \omega_X\\
+          \omega_Y\\
+          \omega_Z
+        \end{array}
+      \right],~~~
+      \tilde\omega = \left[
+        \begin{array}{@{\,}ccc}
+          0&-\omega_Z&\omega_Y\\
+          \omega_Z&0&-\omega_X\\
+          -\omega_Y&\omega_X&0
+        \end{array}
+      \right],~~~
+      \mathbf{v} = \dot{\mathbf{x}} = 
+       \left[
+        \begin{array}{@{\,}c}
+          \dot x\\
+          \dot y\\
+          \dot z
+        \end{array}
+      \right].
+    \end{align}
+
+  <p>運動エネルギー</p>
+    \begin{align}
+      T=\frac{1}{2}m\dot{\mathbf{x}}_G^T\dot{\mathbf{x}}_G+\frac{1}{2}\mathbf{\omega}^T\mathbf{I}_G\mathbf{\omega}
+    \end{align}
+
+  <p>ポテンシャルエネルギー</p>
+    \begin{align}
+      U = \int_0^x \mathbf{f}(\mathbf{x})\cdot d\mathbf{x} + \int_0^\theta \mathbf{m}(\mathbf{\theta})\cdot d\mathbf{\theta}
+    \end{align}
+
+  <p>Lagrange関数</p>
+    \begin{align}
+      L = T-U
+    \end{align}
+
+  <p>Lagrange方程式</p>
+    \begin{align}
+      \frac{d}{dt}\frac{\partial L}{\partial{\dot x}} - \frac{\partial L}{\partial{\dot x}} = \mathbf{0}
+    \end{align}
+
+   \begin{align}
+       \dot{\mathbf{x}}_G = \mathbf{\omega}\times\mathbf{x} + \mathbf{\theta}\times\mathbf{v} + \mathbf{v}
+        = -\mathbf{x}\times\mathbf{\omega} + \mathbf{\theta}\times\mathbf{v} + \mathbf{v}
+        = -\tilde{\mathbf{x}}\mathbf{\omega} + (\mathbf{I} + \tilde{\mathbf{\theta}})\mathbf{v}
+   \end{align}
+
+   \begin{align}
+         \mathbf{I}_G = \left[
+        \begin{array}{@{\,}ccc}
+          I_X&0&0\\
+          0&I_Y&0\\
+          0&0&I_Y
+        \end{array}
+      \right],~~~    
+      \tilde x = \left[
+        \begin{array}{@{\,}ccc}
+          0&-z&y\\
+          z&0&-x\\
+          -y&x&0
+        \end{array}
+      \right]
+    \end{align}
+
+    \begin{eqnarray}
+     \dot{\mathbf{x}}_G^T\dot{\mathbf{x}}_G &=& \{-\tilde{\mathbf{x}}\mathbf{\omega} + (\mathbf{I} + \tilde{\mathbf{\theta}})\mathbf{v}\}^T\{-\tilde{\mathbf{x}}\mathbf{\omega} + (\mathbf{I} + \tilde{\mathbf{\theta}})\mathbf{v}\} \nonumber\\
+     &=&\{\mathbf{\omega}^T\tilde{\mathbf{x}} + \mathbf{v}^T(\mathbf{I} - \tilde{\mathbf{\theta}})\}\{-\tilde{\mathbf{x}}\mathbf{\omega} + (\mathbf{I} + \tilde{\mathbf{\theta}})\mathbf{v}\} \nonumber\\
+     &=& -\mathbf{\omega}^T\tilde{\mathbf{x}}^2\mathbf{\omega} - \mathbf{v}^T(\mathbf{I} - \tilde{\mathbf{\theta}})\tilde{\mathbf{x}}\mathbf{\omega} + \mathbf{\omega}^T\tilde{\mathbf{x}}^T(\mathbf{I} + \tilde{\mathbf{\theta}})\mathbf{v} + \mathbf{v}^T(\mathbf{I} - \tilde{\mathbf{\theta}}^2)\mathbf{v} \nonumber\\
+     &=& -\mathbf{\omega}^T\tilde{\mathbf{x}}^2\mathbf{\omega} - 2\mathbf{v}^T(\mathbf{I} - \tilde{\mathbf{\theta}})\tilde{\mathbf{x}}\mathbf{\omega} + \mathbf{v}^T(\mathbf{I} - \tilde{\mathbf{\theta}}^2)\mathbf{v}\\
+     &=& -\mathbf{\omega}^T\tilde{\mathbf{x}}^2\mathbf{\omega} + 2\mathbf{\omega}^T\tilde{\mathbf{x}}(\mathbf{I} + \tilde{\mathbf{\theta}})\mathbf{v} + \mathbf{v}^T(\mathbf{I} - \tilde{\mathbf{\theta}}^2)\mathbf{v}   
+    \end{eqnarray}
+
+   \begin{align}
+      \frac{1}{2}\frac{\partial}{\partial\mathbf{v}}\dot{\mathbf{x}}_G^T\dot{\mathbf{x}}_G
+       = (\mathbf{I} - \tilde{\mathbf{\theta}}^2)\mathbf{v}
+        - (\mathbf{I} - \tilde{\mathbf{\theta}})\tilde{\mathbf{x}}\mathbf{\omega}
+   \end{align}
+
+   \begin{align}
+      \frac{1}{2}\frac{\partial}{\partial\mathbf{\omega}}\dot{\mathbf{x}}_G^T\dot{\mathbf{x}}_G
+       = \tilde{\mathbf{x}}(\mathbf{I} + \tilde{\mathbf{\theta}})\mathbf{v}
+        - \tilde{\mathbf{x}}^2\mathbf{\omega}
+   \end{align}
+
+   \begin{eqnarray}
+      \frac{1}{2}\frac{d}{dt}\frac{\partial}{\partial\mathbf{v}}\dot{\mathbf{x}}_G^T\dot{\mathbf{x}}_G &=&
+      - \tilde{\mathbf{\omega}}\tilde{\mathbf{\theta}}\mathbf{v}
+      - \tilde{\mathbf{\theta}}\tilde{\mathbf{\omega}}\mathbf{v}      
+      + (\mathbf{I} - \tilde{\mathbf{\theta}}^2)\dot{\mathbf{v}}
+      +\tilde{\mathbf{\omega}}\tilde{\mathbf{x}}\mathbf{\omega}
+      - (\mathbf{I} - \tilde{\mathbf{\theta}}) \tilde{\mathbf{v}}\mathbf{\omega}
+      - (\mathbf{I} - \tilde{\mathbf{\theta}})\tilde{\mathbf{x}}\dot{\mathbf{\omega}}\nonumber \\
+      &=& - \color{blue}{\tilde{\mathbf{\omega}}\tilde{\mathbf{\theta}}\mathbf{v}}
+      - 2\tilde{\mathbf{\theta}}\tilde{\mathbf{\omega}}\mathbf{v}      
+      + \dot{\mathbf{v}} - \tilde{\mathbf{\theta}}^2\dot{\mathbf{v}}
+      +  \color{green}{\tilde{\mathbf{\omega}}\tilde{\mathbf{x}}\mathbf{\omega}}
+      - \color{red}{\tilde{\mathbf{v}}\mathbf{\omega}}
+      - \tilde{\mathbf{x}}\dot{\mathbf{\omega}} + \tilde{\mathbf{\theta}}\tilde{\mathbf{x}}\dot{\mathbf{\omega}}
+   \end{eqnarray}
+
+   \begin{eqnarray}
+      \frac{1}{2}\frac{d}{dt}\frac{\partial}{\partial\mathbf{\omega}}\dot{\mathbf{x}}_G^T\dot{\mathbf{x}}_G &=&
+      \tilde{\mathbf{v}}(\mathbf{I} + \tilde{\mathbf{\theta}})\mathbf{v}
+      + \tilde{\mathbf{x}}\tilde{\mathbf{\omega}}\mathbf{v}
+      + \tilde{\mathbf{x}}(\mathbf{I} + \tilde{\mathbf{\theta}})\dot{\mathbf{v}}
+      - \tilde{\mathbf{v}}\tilde{\mathbf{x}}\mathbf{\omega}
+      - \tilde{\mathbf{x}}\tilde{\mathbf{v}}\mathbf{\omega}
+      - \tilde{\mathbf{x}}^2\dot{\mathbf{\omega}}\\
+      &=&\color{blue}{\tilde{\mathbf{v}}\tilde{\mathbf{\theta}}\mathbf{v}}
+      + 2\tilde{\mathbf{x}}\tilde{\mathbf{\omega}}\mathbf{v}
+      + \tilde{\mathbf{x}}(\mathbf{I} + \tilde{\mathbf{\theta}})\dot{\mathbf{v}}
+      - \color{red}{\tilde{\mathbf{v}}\tilde{\mathbf{x}}\mathbf{\omega}}
+      - \tilde{\mathbf{x}}^2\dot{\mathbf{\omega}}~~~~(\tilde{\mathbf{v}}\mathbf{v} = \mathbf{v}\times\mathbf{v} = \mathbf{0},~~~\tilde{\mathbf{x}}\tilde{\mathbf{\omega}}\mathbf{v}=-\tilde{\mathbf{x}}\tilde{\mathbf{v}}\mathbf{\omega})      
+   \end{eqnarray}
+ 
+   \begin{align}
+       \dot{\mathbf{x}}_G = \mathbf{\omega}\times\mathbf{x} + \mathbf{\theta}\times\mathbf{v} + \mathbf{v}
+        = \mathbf{\omega}\times\mathbf{x} - \mathbf{v}\times\mathbf{\theta} + \mathbf{v}
+        = \tilde{\mathbf{\omega}}\mathbf{x} - \tilde{\mathbf{v}}\mathbf{\theta} + \mathbf{v}
+   \end{align}
+
+   \begin{eqnarray}
+     \dot{\mathbf{x}}_G^T\dot{\mathbf{x}}_G&=&\{\tilde{\mathbf{\omega}}\mathbf{x} - \tilde{\mathbf{v}}\mathbf{\theta} + \mathbf{v}\}^T\{\tilde{\mathbf{\omega}}\mathbf{x} - \tilde{\mathbf{v}}\mathbf{\theta} + \mathbf{v}\} \nonumber\\
+     &=&\{-\mathbf{x}^T\tilde{\mathbf{\omega}} + \mathbf{\theta}^T\tilde{\mathbf{v}} + \mathbf{v}^T\}\{\tilde{\mathbf{\omega}}\mathbf{x} - \tilde{\mathbf{v}}\mathbf{\theta} + \mathbf{v}\}\nonumber \\
+     &=&-\mathbf{x}^T\tilde{\mathbf{\omega}}^2\mathbf{x} + \mathbf{\theta}^T\tilde{\mathbf{v}}\tilde{\mathbf{\omega}}\mathbf{x} + \mathbf{v}^T\tilde{\mathbf{\omega}}\mathbf{x} + \mathbf{x}^T\tilde{\mathbf{\omega}}\tilde{\mathbf{v}}\mathbf{\theta} - \mathbf{\theta}^T\tilde{\mathbf{v}}^2\mathbf{\theta} - \mathbf{v}^T\tilde{\mathbf{v}}\mathbf{\theta} - \mathbf{x}^T\tilde{\mathbf{\omega}}\mathbf{v} + \mathbf{\theta}^T\tilde{\mathbf{v}}\mathbf{v} + \mathbf{v}^T\mathbf{v} \nonumber\\
+     &=&-\mathbf{x}^T\tilde{\mathbf{\omega}}^2\mathbf{x} - \mathbf{\theta}^T\tilde{\mathbf{v}}^2\mathbf{\theta} + \mathbf{v}^T\mathbf{v} + 2\mathbf{x}^T\tilde{\mathbf{\omega}}\tilde{\mathbf{v}}\mathbf{\theta} - 2\mathbf{x}^T\tilde{\mathbf{\omega}}\mathbf{v} - 2\mathbf{v}^T\tilde{\mathbf{v}}\mathbf{\theta} \\
+     &=&-\mathbf{x}^T\tilde{\mathbf{\omega}}^2\mathbf{x} - \mathbf{\theta}^T\tilde{\mathbf{v}}^2\mathbf{\theta} + \mathbf{v}^T\mathbf{v} + 2\mathbf{\theta}^T\tilde{\mathbf{v}}\tilde{\mathbf{\omega}}\mathbf{x} + 2\mathbf{v}^T\tilde{\mathbf{\omega}}\mathbf{x}\\
+     &=&-\mathbf{x}^T\tilde{\mathbf{\omega}}^2\mathbf{x} - \mathbf{\theta}^T\tilde{\mathbf{v}}^2\mathbf{\theta} + \mathbf{v}^T\mathbf{v} + 2\mathbf{x}^T\tilde{\mathbf{\omega}}\tilde{\mathbf{v}}\mathbf{\theta} - 2\mathbf{x}^T\tilde{\mathbf{\omega}}\mathbf{v}~~~~~(\tilde{\mathbf{v}}\mathbf{v} = \mathbf{v}\times\mathbf{v} = \mathbf{0})
+   \end{eqnarray}
+
+   \begin{align}
+      \frac{1}{2}\frac{\partial}{\partial\mathbf{x}}\dot{\mathbf{x}}_G^T\dot{\mathbf{x}}_G =
+       - \color{green}{\tilde{\mathbf{\omega}}^2\mathbf{x}}
+       + \color{blue}{\tilde{\mathbf{\omega}}\tilde{\mathbf{v}}\mathbf{\theta}}
+       - \color{red}{\tilde{\mathbf{\omega}}\mathbf{v}}
+   \end{align}
+
+   \begin{align}
+      \frac{1}{2}\frac{\partial}{\partial\mathbf{\theta}}\dot{\mathbf{x}}_G^T\dot{\mathbf{x}}_G =
+       - \color{blue}{\tilde{\mathbf{v}}^2\mathbf{\theta}}
+       + \color{red}{\tilde{\mathbf{v}}\tilde{\mathbf{\omega}}\mathbf{x}}
+   \end{align}
+
+   \begin{eqnarray}
+    \frac{d}{dt}\frac{\partial T}{\mathbf{\partial v}} - \frac{\partial T}{\mathbf{\partial x}} &=&
+     m(\mathbf{I} - \tilde{\mathbf{\theta}}^2)\dot{\mathbf{v}}  
+     + m(-\mathbf{I} + \tilde{\mathbf{\theta}})\tilde{\mathbf{x}}\dot{\mathbf{\omega}}
+     + 2m\mathbf{\omega}\times\mathbf{v}
+     - 2m\mathbf{\theta}\times(\mathbf{\omega}\times\mathbf{v})\\
+    \frac{d}{dt}\frac{\partial T}{\mathbf{\partial\omega}} - \frac{\partial T}{\mathbf{\partial\theta}} &=&
+     m\tilde{\mathbf{x}}(\mathbf{I} + \tilde{\mathbf{\theta}})\dot{\mathbf{v}}
+     + (\mathbf{I}_G - m\tilde{\mathbf{x}}^2)\dot{\mathbf{\omega}}
+     + 2m\mathbf{x}\times(\mathbf{\omega}\times\mathbf{v})\\
+    \frac{\partial U}{\partial \mathbf{x}} = \mathbf{f}(\mathbf{x})\\
+    \frac{\partial U}{\partial \mathbf{\theta}} = \mathbf{m}(\mathbf{\theta})
+   \end{eqnarray}
+
+   \begin{eqnarray}
+    m(\mathbf{I} - \tilde{\mathbf{\theta}}^2)\dot{\mathbf{v}}  
+     - m(\mathbf{I} - \tilde{\mathbf{\theta}})\tilde{\mathbf{x}}\dot{\mathbf{\omega}}
+     + 2m({\mathbf I}-\tilde{\mathbf{\theta}})\mathbf{\omega}\times\mathbf{v} &=& {\mathbf f}(\mathbf x)\\
+    m\tilde{\mathbf{x}}(\mathbf{I} - \tilde{\mathbf{\theta}})^T\dot{\mathbf{v}}
+     + (\mathbf{I}_G - m\tilde{\mathbf{x}}^2)\dot{\mathbf{\omega}}
+     + 2m\tilde{\mathbf{x}}\mathbf{\omega}\times\mathbf{v} &=& {\mathbf m}(\mathbf \theta)
+   \end{eqnarray}
+
+   \begin{align}
+      \left[
+        \begin{array}{@{\,}ccc}
+          m(\mathbf{I} - \tilde{\mathbf{\theta}}^2)&- m(\mathbf{I} - \tilde{\mathbf{\theta}})\tilde{\mathbf{x}}\\
+          \{-m(\mathbf{I} - \tilde{\mathbf{\theta}})\tilde{\mathbf{x}}\}^T&\mathbf{I}_G - m\tilde{\mathbf{x}}^2
+        \end{array}
+      \right]
+      \left[
+        \begin{array}{@{\,}c}
+          \dot{\mathbf{v}}\\
+          \dot{\mathbf{\omega}}
+        \end{array}
+      \right]-
+      2m\left[
+        \begin{array}{@{\,}c}
+          {\mathbf I}-\tilde{\mathbf{\theta}}\\
+          \tilde{\mathbf{x}}
+        \end{array}
+      \right](\mathbf{v}\times\mathbf{\omega})
+       =
+       \left[
+        \begin{array}{@{\,}c}
+          {\mathbf f}(\mathbf x)\\
+          {\mathbf m}(\mathbf \theta)
+        \end{array}
+      \right].
+    \end{align}  
+  <p><a href="https://aoyamakohbo.github.io/Craftlogy/">->TOP</a></p>
+</body>
+
+</html>
